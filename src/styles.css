@@ -1,3 +1,186 @@
-* {
-    background-color: red;
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #f4f5f7;
+    --card: #ffffff;
+    --text: #1f2933;
+    --muted: #6b7280;
+    --border: #e2e5ea;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --done: #10b981;
+    --done-hover: #059669;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 48px 16px;
+    font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    margin: 0 0 24px;
+    font-size: 2rem;
+    letter-spacing: -0.5px;
+}
+
+/* Input + Add button */
+#task-input {
+    width: 100%;
+    max-width: 420px;
+    padding: 12px 14px;
+    font-size: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    outline: none;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+#task-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+#add-task-btn {
+    margin-top: 12px;
+    width: 100%;
+    max-width: 420px;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        transform 0.1s;
+}
+
+#add-task-btn:hover {
+    background: var(--accent-hover);
+}
+
+#add-task-btn:active {
+    transform: scale(0.98);
+}
+
+/* Task list: each <p> and its "Done" button share a row */
+#task-container {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+}
+
+#task-container p {
+    margin: 0;
+    padding: 12px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    word-break: break-word;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.task-complete-btn {
+    height: 100%;
+    padding: 0 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--done);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        transform 0.1s;
+}
+
+.task-complete-btn:hover {
+    background: var(--done-hover);
+}
+
+.task-complete-btn:active {
+    transform: scale(0.96);
+}
+
+/* ---------- Animations ---------- */
+
+/* Page elements slide in when the page loads */
+h1,
+#task-input,
+#add-task-btn {
+    animation: slideDown 0.5s ease both;
+}
+
+#task-input {
+    animation-delay: 0.1s;
+}
+
+#add-task-btn {
+    animation-delay: 0.2s;
+}
+
+/* New tasks pop in */
+#task-container p,
+.task-complete-btn {
+    animation: popIn 0.35s ease both;
+}
+
+/* Tasks fade and slide away when "Done" is clicked */
+#task-container .removing {
+    animation: slideOut 0.3s ease forwards;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes slideOut {
+    to {
+        opacity: 0;
+        transform: translateX(40px);
+    }
 }
